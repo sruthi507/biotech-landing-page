@@ -7,13 +7,13 @@
 
 ## Live Demo
 
-**Deployed site:** [Add your Vercel/Netlify URL here after deployment](#deployment)
+**Deployed site:** https://sruthi507.github.io/biotech-landing-page/
 
 ---
 
 ## GitHub Repository
 
-**Source code:** [Add your GitHub repo URL here after push](#github)
+**Source code:** https://github.com/sruthi507/biotech-landing-page
 
 ---
 
