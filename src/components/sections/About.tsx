@@ -89,7 +89,7 @@ export function About() {
               key={item.year}
               className="group relative overflow-hidden rounded-2xl border border-white/5 bg-nova-900/50 p-6 transition-colors hover:border-teal-500/20 hover:bg-nova-800/50"
             >
-              <span className="font-display text-3xl font-bold text-teal-500/30 transition-colors group-hover:text-teal-500/50">
+              <span className="font-mono text-3xl font-bold text-teal-500/30 transition-colors group-hover:text-teal-500/50">
                 {item.year}
               </span>
               <p className="mt-3 text-sm leading-relaxed text-slate-400">{item.event}</p>

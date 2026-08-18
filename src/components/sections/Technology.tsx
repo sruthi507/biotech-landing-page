@@ -84,7 +84,7 @@ export function Technology() {
 
                 <div className="relative">
                   <div className="mb-4 flex items-center gap-3">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-teal-500/10 font-display text-sm font-bold text-teal-400">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-teal-500/10 font-mono text-sm font-bold text-teal-400">
                       0{index + 1}
                     </span>
                     <span className="text-xs uppercase tracking-wider text-slate-500">

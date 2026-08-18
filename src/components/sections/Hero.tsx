@@ -68,7 +68,7 @@ export function Hero() {
             </span>
           </motion.div>
 
-          <h1 className="font-display text-4xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl xl:text-7xl">
+          <h1 className="font-erica text-4xl font-normal leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
             Engineering life at the{' '}
             <span className="text-gradient">molecular level</span>
           </h1>
@@ -97,17 +97,17 @@ export function Hero() {
 
           <div className="mt-14 flex items-center gap-8 border-t border-white/5 pt-8">
             <div>
-              <p className="font-display text-2xl font-bold text-white">47</p>
+              <p className="font-mono text-2xl font-bold text-white">47</p>
               <p className="text-xs text-slate-500">Programs in pipeline</p>
             </div>
             <div className="h-8 w-px bg-white/10" />
             <div>
-              <p className="font-display text-2xl font-bold text-white">$380M</p>
+              <p className="font-mono text-2xl font-bold text-white">$380M</p>
               <p className="text-xs text-slate-500">Total funding raised</p>
             </div>
             <div className="hidden h-8 w-px bg-white/10 sm:block" />
             <div className="hidden sm:block">
-              <p className="font-display text-2xl font-bold text-white">3</p>
+              <p className="font-mono text-2xl font-bold text-white">3</p>
               <p className="text-xs text-slate-500">FDA breakthrough designations</p>
             </div>
           </div>
@@ -131,19 +131,6 @@ export function Hero() {
               </span>
             </div>
           </div>
-        </motion.div>
-      </div>
-
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2">
-        <motion.div
-          animate={reducedMotion ? undefined : { y: [0, 8, 0] }}
-          transition={{ duration: 2, repeat: Infinity }}
-          className="flex flex-col items-center gap-2 text-slate-500"
-        >
-          <span className="text-xs uppercase tracking-widest">Scroll</span>
-          <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2">
-            <path d="M12 5v14M5 12l7 7 7-7" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
         </motion.div>
       </div>
     </section>

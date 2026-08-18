@@ -54,7 +54,7 @@ export function Statistics() {
               key={stat.label}
               className="glass-panel group relative overflow-hidden rounded-2xl p-8 text-center transition-colors hover:border-teal-500/20"
             >
-              <p className="font-display text-4xl font-bold text-gradient sm:text-5xl">
+              <p className="font-mono text-4xl font-bold text-gradient sm:text-5xl">
                 <AnimatedCounter value={stat.value} suffix={stat.suffix} />
               </p>
               <p className="mt-3 text-sm text-slate-400">{stat.label}</p>

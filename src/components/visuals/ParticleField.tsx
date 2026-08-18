@@ -70,12 +70,12 @@ export function ParticleField() {
           const dx = p.x - other.x
           const dy = p.y - other.y
           const dist = Math.sqrt(dx * dx + dy * dy)
-          if (dist < 120) {
+          if (dist < 250) {
             ctx.beginPath()
             ctx.moveTo(p.x, p.y)
             ctx.lineTo(other.x, other.y)
-            ctx.strokeStyle = `rgba(34, 211, 238, ${0.08 * (1 - dist / 120)})`
-            ctx.lineWidth = 0.5
+            ctx.strokeStyle = `rgba(34, 211, 238, ${0.1 * (1 - dist / 200)})`
+            ctx.lineWidth = 1.2
             ctx.stroke()
           }
         }

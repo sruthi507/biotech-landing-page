@@ -1,9 +1,13 @@
+@import url('https://fonts.googleapis.com/css2?family=Erica+One&family=Knewave&family=Luckiest+Guy&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Syne:wght@400;500;600;700;800&display=swap');
 @import 'tailwindcss';
 
 @theme {
   --font-display: 'Syne', sans-serif;
   --font-body: 'DM Sans', sans-serif;
+  --font-erica: 'Erica One', system-ui;
+  --font-knewave: 'Knewave', system-ui;
+  --font-luckiest: 'Luckiest Guy', system-ui;
 
   --color-nova-950: #040810;
   --color-nova-900: #0a1220;
@@ -63,6 +67,18 @@
 
   .font-body {
     font-family: var(--font-body);
+  }
+
+  .font-knewave {
+    font-family: var(--font-knewave);
+  }
+
+  .font-erica {
+    font-family: var(--font-erica);
+  }
+
+  .font-luckiest {
+    font-family: var(--font-luckiest);
   }
 
   .text-gradient {
