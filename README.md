@@ -1,19 +1,17 @@
 # HelixNova Biosciences — Biotech Animated Landing Page
 
-> Round 1 — Creative Frontend Developer submission  
+> **Round 1 — Creative Frontend Developer** submission  
 > A premium, animation-driven biotechnology landing page built with React, TypeScript, Tailwind CSS, Framer Motion, and GSAP.
 
 ---
 
-## Live Demo
+## Links
 
-**Deployed site:** https://sruthi507.github.io/biotech-landing-page/
-
----
-
-## GitHub Repository
-
-**Source code:** https://github.com/sruthi507/biotech-landing-page
+| Deliverable | URL |
+|---|---|
+| **Live site** | https://sruthi507.github.io/biotech-landing-page/ |
+| **GitHub repo** | https://github.com/sruthi507/biotech-landing-page |
+| **Submission form** | https://forms.gle/h4cgxChvHhYzzKvZ8 |
 
 ---
 
@@ -21,30 +19,57 @@
 
 ### Prerequisites
 
-- Node.js 18+ (recommended: 20+)
-- npm 9+
+- [Node.js](https://nodejs.org/) 18 or higher (20+ recommended)
+- [npm](https://www.npmjs.com/) 9 or higher
+- Git
 
-### Install & Run Locally
+### 1. Clone the repository
 
 ```bash
-# Clone the repository
-git clone https://github.com/YOUR_USERNAME/biotech-landing-page.git
+git clone https://github.com/sruthi507/biotech-landing-page.git
 cd biotech-landing-page
+```
 
-# Install dependencies
+### 2. Install dependencies
+
+```bash
 npm install
+```
 
-# Start development server
+### 3. Run the development server
+
+```bash
 npm run dev
 ```
 
-Open [http://localhost:5173](http://localhost:5173) in your browser.
+Open in your browser:
 
-### Build for Production
+```
+http://localhost:5173/biotech-landing-page/
+```
+
+> **Note:** The app uses a GitHub Pages base path (`/biotech-landing-page/`). Use the full URL above when running locally.
+
+### 4. Build for production
 
 ```bash
 npm run build
-npm run preview   # Preview production build locally
+```
+
+Output is generated in the `dist/` folder.
+
+### 5. Preview the production build locally
+
+```bash
+npm run preview
+```
+
+Then open the URL shown in the terminal (typically `http://localhost:4173/biotech-landing-page/`).
+
+### 6. Lint the project
+
+```bash
+npm run lint
 ```
 
 ---
@@ -53,46 +78,66 @@ npm run preview   # Preview production build locally
 
 | Technology | Purpose |
 |---|---|
-| **React 19** | UI framework |
-| **TypeScript** | Type safety |
-| **Vite** | Build tool & dev server |
-| **Tailwind CSS v4** | Utility-first styling |
-| **Framer Motion** | Micro-interactions, hover states, section reveals |
-| **GSAP + ScrollTrigger** | Scroll-based animations, parallax, staggered reveals |
+| React 19 | UI framework |
+| TypeScript | Type safety |
+| Vite | Build tool and dev server |
+| Tailwind CSS v4 | Utility-first styling |
+| Framer Motion | Micro-interactions, hover states, carousel, section reveals |
+| GSAP + ScrollTrigger | Scroll-based animations, parallax, staggered entry effects |
 
 ---
 
 ## Project Structure
 
 ```
-src/
-├── components/
-│   ├── layout/          # Navbar, Footer
-│   ├── sections/        # Hero, About, Technology, Capabilities, Statistics, FinalCTA
-│   ├── ui/              # Button, SectionHeading, AnimatedCounter
-│   └── visuals/         # DnaHelix, ParticleField, CapabilityIcon
-├── data/
-│   └── content.ts       # Centralized content & constants
-├── hooks/
-│   ├── useReducedMotion.ts
-│   └── useInView.ts
-├── App.tsx
-├── main.tsx
-└── index.css            # Tailwind theme, fonts, utilities
+biotech-landing-page/
+├── public/                  # Static assets (favicon)
+├── src/
+│   ├── components/
+│   │   ├── layout/          # Navbar, Footer
+│   │   ├── sections/        # Hero, About, Technology, Capabilities, Statistics, FinalCTA
+│   │   ├── ui/              # Button, SectionHeading, AnimatedCounter, ThemeToggle, CapabilityCard
+│   │   └── visuals/         # DnaHelix, ParticleField, CapabilityIcon
+│   ├── context/
+│   │   └── ThemeContext.tsx # Dark / light theme provider
+│   ├── data/
+│   │   └── content.ts       # Navigation links, stats, capabilities, technology content
+│   ├── hooks/
+│   │   ├── useReducedMotion.ts
+│   │   ├── useInView.ts
+│   │   └── useVisibleCount.ts
+│   ├── App.tsx
+│   ├── main.tsx
+│   └── index.css            # Theme tokens, fonts, global utilities
+├── index.html
+├── vite.config.ts
+├── package.json
+└── README.md
 ```
 
 ---
 
-## Page Sections (Assignment Requirements)
+## Page Sections
 
-| Section | ID | Description |
+| Section | Route ID | Description |
 |---|---|---|
-| Hero | `#hero` | Headline, dual CTAs, animated DNA helix visual, particle field |
-| About / Innovation | `#about` | Company mission, milestone timeline |
-| Technology / Research | `#technology` | Three platform cards with scroll-synced navigation |
-| Capabilities / Services | `#capabilities` | Six service cards with icons and hover interactions |
-| Statistics / Impact | `#impact` | Animated counters + partner testimonials |
-| Final CTA | `#contact` | Partnership call-to-action with contact details |
+| Hero | `#hero` | Headline, CTAs, animated DNA helix, particle field background |
+| About / Innovation | `#about` | Company mission, tags, milestone timeline |
+| Technology / Research | `#technology` | Three platform cards with scroll-synced sidebar navigation |
+| Capabilities / Services | `#capabilities` | Draggable carousel with six service cards |
+| Statistics / Impact | `#impact` | Animated counters and partner testimonials |
+| Final CTA | `#contact` | Partnership call-to-action and contact details |
+
+---
+
+## Features
+
+- Fully responsive layout (mobile, tablet, desktop)
+- Dark and light theme toggle with `localStorage` persistence
+- Smooth scroll animations and micro-interactions
+- Interactive biotech visuals (DNA helix SVG, canvas particle network)
+- Capabilities carousel with drag, arrows, dots, and autoplay
+- Accessibility: skip link, semantic HTML, ARIA labels, `prefers-reduced-motion` support
 
 ---
 
@@ -102,84 +147,78 @@ src/
 
 **Brand:** HelixNova Biosciences — a fictional precision therapeutics company.
 
-**Inspiration (not copied):** References like DeepPiction and modern biotech Dribbble concepts informed the direction — dark atmospheric backgrounds, scientific motifs, and premium typography — but all layout, copy, color system, and components are original.
+**Inspiration (not copied):** References such as DeepPiction and modern biotech Dribbble concepts informed the overall direction — dark atmospheric backgrounds, scientific motifs, and premium typography — but all layout, copy, color system, and components are original.
 
 **Color palette:**
-- Deep navy backgrounds (`#040810`, `#0a1220`) for a clinical, premium feel
-- Teal / cyan / emerald accents for biotech energy and trust
-- Glass-morphism panels with subtle borders for depth
+- Dark mode: deep navy backgrounds with teal / cyan / emerald accents
+- Light mode: soft mint backgrounds with deeper teal accents
+- Glass-morphism panels and subtle grid backgrounds for depth
 
 **Typography:**
-- **Syne** — display headings (bold, distinctive, scientific-modern)
-- **DM Sans** — body copy (clean, readable, professional)
+- **Syne** — section headings
+- **DM Sans** — body copy
+- **Erica One** — hero headline
 
 **Visual motifs:**
 - Animated DNA double-helix (SVG) in the hero
 - Canvas particle network suggesting molecular connections
-- Subtle grid background referencing lab precision
 - Gradient text highlights on key phrases
 
 ### Animation Strategy
 
-Animations are layered by purpose — never decorative for its own sake:
+Animations are layered by purpose:
 
 1. **Entry animations (GSAP)**
    - Hero content staggers in on page load
-   - About milestone cards and stat grid scale/fade on scroll entry
-   - ScrollTrigger drives section-specific reveals
+   - About milestone cards and statistics grid fade/scale on scroll entry
 
 2. **Scroll-based effects (GSAP ScrollTrigger)**
-   - Hero parallax fade as user scrolls past
-   - Technology section syncs sidebar nav with active panel
-   - Final CTA background glow scales with scroll position
+   - Hero parallax fade on scroll
+   - Technology section syncs sidebar navigation with the active panel
+   - Final CTA background glow responds to scroll position
 
 3. **Micro-interactions (Framer Motion)**
    - Button hover scale and tap feedback
-   - Capability cards lift on hover with shadow glow
-   - Section headings fade/slide into view
-   - Mobile nav open/close transitions
+   - Section headings fade and slide into view
+   - Mobile navigation open/close transitions
+   - Capabilities carousel spring slide animation
 
 4. **Interactive biotech visuals**
    - **DnaHelix:** SVG strands with animated bond lines and pulsing nodes
-   - **ParticleField:** Canvas-rendered particle network with connecting lines
+   - **ParticleField:** Canvas-rendered particle network with connecting lines (theme-aware colors)
    - **AnimatedCounter:** IntersectionObserver-triggered number count-up
 
-5. **Performance & accessibility**
-   - All animations respect `prefers-reduced-motion`
+5. **Performance and accessibility**
+   - Animations respect `prefers-reduced-motion`
    - Canvas particle count scales with viewport size
-   - Semantic HTML, skip link, ARIA labels on navigation
-   - Focus-visible styles on interactive elements
-
-### Responsive Design
-
-- **Mobile-first** Tailwind breakpoints (`sm`, `md`, `lg`)
-- Collapsible mobile navigation with animated drawer
-- Grid layouts adapt: 1 → 2 → 3/4 columns
-- Hero stacks vertically on mobile, side-by-side on desktop
-- Typography scales from `text-4xl` to `text-7xl` on large screens
+   - Semantic HTML, focus-visible styles, and ARIA labels on interactive controls
 
 ---
 
 ## Deployment
 
-### Vercel (Recommended)
+This project is deployed automatically to **GitHub Pages** via a GitHub Actions workflow (`.github/workflows/deploy.yml`).
+
+- **Trigger:** Push to the `master` branch
+- **Build command:** `npm run build`
+- **Publish directory:** `dist`
+- **Live URL:** https://sruthi507.github.io/biotech-landing-page/
+
+### Manual deploy options
+
+**Vercel**
 
 ```bash
 npm i -g vercel
 vercel --prod
 ```
 
-Or connect the GitHub repo at [vercel.com](https://vercel.com) — Vite is auto-detected.
-
-### Netlify
+**Netlify**
 
 ```bash
 npm run build
-# Deploy the dist/ folder
+# Upload the dist/ folder to Netlify
 ```
-
-Build command: `npm run build`  
-Publish directory: `dist`
 
 ---
 
@@ -188,11 +227,11 @@ Publish directory: `dist`
 - [x] Live deployed website
 - [x] GitHub repository
 - [x] README with setup instructions
-- [x] Brief design & animation explanation (above)
+- [x] Brief design and animation explanation
 - [ ] Submit via [Google Form](https://forms.gle/h4cgxChvHhYzzKvZ8)
 
 ---
 
-## License
+## Author
 
-This project was created as a frontend developer assessment submission.
+Created as a frontend developer assessment submission for **Round 1 — Creative Frontend Developer**.

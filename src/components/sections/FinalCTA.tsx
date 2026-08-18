@@ -67,10 +67,24 @@ const FinalCTA = () => {
             </div>
 
             <div className="mt-12 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm text-theme-subtle">
-              <span>partnerships@helixnova.bio</span>
-              <span className="hidden sm:inline">·</span>
-              <span>+1 (617) 555-0142</span>
-              <span className="hidden sm:inline">·</span>
+              <a
+                href="mailto:partnerships@helixnova.bio"
+                className="rounded-sm transition-colors hover:text-teal-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-400"
+              >
+                partnerships@helixnova.bio
+              </a>
+              <span className="hidden sm:inline" aria-hidden="true">
+                ·
+              </span>
+              <a
+                href="tel:+16175550142"
+                className="rounded-sm transition-colors hover:text-teal-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-400"
+              >
+                +1 (617) 555-0142
+              </a>
+              <span className="hidden sm:inline" aria-hidden="true">
+                ·
+              </span>
               <span>Cambridge, MA</span>
             </div>
           </motion.div>

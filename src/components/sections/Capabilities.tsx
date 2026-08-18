@@ -1,6 +1,8 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState, type FocusEvent, type KeyboardEvent } from 'react'
 import { motion, type PanInfo } from 'framer-motion'
+import { announce } from '../../utils/announce'
 import { CAPABILITIES } from '../../data/content'
+import { FOCUS_RING, TOUCH_TARGET } from '../../constants/a11y'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { useVisibleCount } from '../../hooks/useVisibleCount'
 import CapabilityCard from '../ui/CapabilityCard'
@@ -13,6 +15,7 @@ const Capabilities = () => {
   const reducedMotion = useReducedMotion()
   const visibleCount = useVisibleCount()
   const containerRef = useRef<HTMLDivElement>(null)
+  const carouselRef = useRef<HTMLDivElement>(null)
   const [cardWidth, setCardWidth] = useState(0)
   const [index, setIndex] = useState(0)
   const [isPaused, setIsPaused] = useState(false)
@@ -62,13 +65,50 @@ const Capabilities = () => {
     return () => window.clearInterval(timer)
   }, [isLast, isPaused, next, reducedMotion, slideCount])
 
+  useEffect(() => {
+    const start = index + 1
+    const end = Math.min(index + visibleCount, CAPABILITIES.length)
+    announce(`Showing capabilities ${start} to ${end} of ${CAPABILITIES.length}`)
+  }, [index, visibleCount])
+
   const handleDragEnd = (_: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
     const threshold = cardWidth * 0.2
     if (info.offset.x < -threshold && !isLast) next()
     else if (info.offset.x > threshold && !isFirst) prev()
   }
 
+  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    switch (event.key) {
+      case 'ArrowLeft':
+        event.preventDefault()
+        prev()
+        break
+      case 'ArrowRight':
+        event.preventDefault()
+        next()
+        break
+      case 'Home':
+        event.preventDefault()
+        goTo(0)
+        break
+      case 'End':
+        event.preventDefault()
+        goTo(maxIndex)
+        break
+      default:
+        break
+    }
+  }
+
+  const handleFocusCapture = () => setIsPaused(true)
+
+  const handleBlurCapture = (event: FocusEvent<HTMLDivElement>) => {
+    if (carouselRef.current?.contains(event.relatedTarget as Node)) return
+    setIsPaused(false)
+  }
+
   const slideOffset = index * (cardWidth + GAP)
+  const autoplayActive = !reducedMotion && !isPaused && slideCount > 1 && !isLast
 
   return (
     <section id="capabilities" className="relative py-24 lg:py-32">
@@ -81,17 +121,21 @@ const Capabilities = () => {
         />
 
         <div
+          ref={carouselRef}
           className="relative mt-16"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
-          onFocusCapture={() => setIsPaused(true)}
-          onBlurCapture={() => setIsPaused(false)}
+          onFocusCapture={handleFocusCapture}
+          onBlurCapture={handleBlurCapture}
         >
           <div
             ref={containerRef}
             className="overflow-hidden"
+            role="region"
             aria-roledescription="carousel"
             aria-label="Biotech capabilities"
+            tabIndex={0}
+            onKeyDown={handleKeyDown}
           >
             <motion.div
               className="flex cursor-grab active:cursor-grabbing"
@@ -109,27 +153,35 @@ const Capabilities = () => {
                   ? { duration: 0 }
                   : { type: 'spring', stiffness: 260, damping: 32 }
               }
+              aria-live="off"
             >
-              {CAPABILITIES.map((capability) => (
-                <div
-                  key={capability.title}
-                  className="shrink-0"
-                  style={{ width: cardWidth > 0 ? cardWidth : '100%' }}
-                  aria-roledescription="slide"
-                >
-                  <CapabilityCard capability={capability} />
-                </div>
-              ))}
+              {CAPABILITIES.map((capability, slideIndex) => {
+                const isVisible =
+                  slideIndex >= index && slideIndex < index + visibleCount
+
+                return (
+                  <div
+                    key={capability.title}
+                    className="shrink-0"
+                    style={{ width: cardWidth > 0 ? cardWidth : '100%' }}
+                    aria-roledescription="slide"
+                    aria-label={`${slideIndex + 1} of ${CAPABILITIES.length}`}
+                    aria-hidden={!isVisible}
+                  >
+                    <CapabilityCard capability={capability} />
+                  </div>
+                )
+              })}
             </motion.div>
           </div>
 
-          <div className="mt-8 flex items-center justify-center gap-4">
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
             {!isFirst ? (
               <button
                 type="button"
                 onClick={prev}
                 aria-label="Previous capability"
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-theme bg-theme-hover text-theme-soft transition-colors hover:border-teal-500/30 hover:bg-teal-500/10 hover:text-teal-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-400"
+                className={`${TOUCH_TARGET} ${FOCUS_RING} rounded-full border border-theme bg-theme-hover text-theme-soft transition-colors hover:border-teal-500/30 hover:bg-teal-500/10 hover:text-teal-400`}
               >
                 <svg viewBox="0 0 20 20" className="h-5 w-5" fill="currentColor" aria-hidden="true">
                   <path
@@ -143,30 +195,33 @@ const Capabilities = () => {
               <div className="h-11 w-11 shrink-0" aria-hidden="true" />
             )}
 
-            <div className="flex items-center gap-2" role="tablist" aria-label="Slide pagination">
+            <div className="flex items-center gap-2" role="group" aria-label="Slide pagination">
               {Array.from({ length: slideCount }, (_, dotIndex) => (
                 <button
                   key={dotIndex}
                   type="button"
-                  role="tab"
-                  aria-selected={dotIndex === index}
-                  aria-label={`Go to slide ${dotIndex + 1}`}
+                  aria-label={`Go to slide ${dotIndex + 1} of ${slideCount}`}
+                  aria-current={dotIndex === index ? 'true' : undefined}
                   onClick={() => goTo(dotIndex)}
-                  className={`h-2 rounded-full transition-all duration-300 ${
-                    dotIndex === index
-                      ? 'w-8 bg-teal-400'
-                      : 'w-2 bg-[var(--theme-dot)] hover:bg-[var(--theme-dot-hover)]'
-                  }`}
-                />
+                  className={`${TOUCH_TARGET} ${FOCUS_RING} rounded-full p-0`}
+                >
+                  <span
+                    className={`block rounded-full transition-all duration-300 ${
+                      dotIndex === index
+                        ? 'h-2 w-8 bg-teal-400'
+                        : 'h-2 w-2 bg-[var(--theme-dot)] hover:bg-[var(--theme-dot-hover)]'
+                    }`}
+                    aria-hidden="true"
+                  />
+                </button>
               ))}
             </div>
-
             {!isLast ? (
               <button
                 type="button"
                 onClick={next}
                 aria-label="Next capability"
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-theme bg-theme-hover text-theme-soft transition-colors hover:border-teal-500/30 hover:bg-teal-500/10 hover:text-teal-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-400"
+                className={`${TOUCH_TARGET} ${FOCUS_RING} rounded-full border border-theme bg-theme-hover text-theme-soft transition-colors hover:border-teal-500/30 hover:bg-teal-500/10 hover:text-teal-400`}
               >
                 <svg viewBox="0 0 20 20" className="h-5 w-5" fill="currentColor" aria-hidden="true">
                   <path
@@ -180,6 +235,10 @@ const Capabilities = () => {
               <div className="h-11 w-11 shrink-0" aria-hidden="true" />
             )}
           </div>
+
+          <p className="sr-only" aria-live="polite">
+            {autoplayActive ? 'Carousel autoplay is running' : 'Carousel autoplay is paused'}
+          </p>
         </div>
       </div>
     </section>

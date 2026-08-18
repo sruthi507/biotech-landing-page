@@ -62,7 +62,7 @@ const Hero = () => {
             transition={{ duration: 0.6 }}
             className="mb-6 inline-flex items-center gap-2 rounded-full border border-teal-500/20 bg-teal-500/5 px-4 py-1.5"
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-teal-400 animate-pulse" />
+            <span className="h-1.5 w-1.5 rounded-full bg-teal-400 motion-safe:animate-pulse" />
             <span className="text-xs font-medium uppercase tracking-wider text-teal-400">
               Series C · Cambridge, MA
             </span>
@@ -121,13 +121,16 @@ const Hero = () => {
         >
           <div className="glass-panel glow-teal relative rounded-3xl p-8 lg:p-12">
             <DnaHelix />
-            <div className="absolute bottom-6 left-6 right-6 flex items-center justify-between rounded-xl bg-theme-overlay px-4 py-3 backdrop-blur-sm theme-transition">
+            <div
+              className="absolute bottom-6 left-6 right-6 flex items-center justify-between rounded-xl bg-theme-overlay px-4 py-3 backdrop-blur-sm theme-transition"
+              aria-hidden="true"
+            >
               <div>
                 <p className="text-xs text-theme-subtle">Live sequence analysis</p>
                 <p className="font-mono text-sm text-teal-400">ATCG-2847 · 99.7% match</p>
               </div>
-              <span className="flex h-2 w-2 rounded-full bg-emerald-400">
-                <span className="absolute h-2 w-2 animate-ping rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative flex h-2 w-2 rounded-full bg-emerald-400">
+                <span className="absolute h-2 w-2 motion-safe:animate-ping rounded-full bg-emerald-400 opacity-75" />
               </span>
             </div>
           </div>

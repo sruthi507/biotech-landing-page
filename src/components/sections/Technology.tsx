@@ -3,8 +3,10 @@ import { motion } from 'framer-motion'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { TECHNOLOGY_ITEMS } from '../../data/content'
+import { FOCUS_RING } from '../../constants/a11y'
 import SectionHeading from '../ui/SectionHeading'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
+import { getScrollBehavior } from '../../utils/getScrollBehavior'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -45,18 +47,19 @@ const Technology = () => {
 
         <div className="mt-16 grid gap-8 lg:grid-cols-12">
           <div className="hidden lg:col-span-4 lg:block">
-            <div className="sticky top-32 space-y-2">
+            <nav aria-label="Technology platforms" className="sticky top-32 space-y-2">
               {TECHNOLOGY_ITEMS.map((item, index) => (
                 <button
                   key={item.title}
                   type="button"
+                  aria-current={activeIndex === index ? 'true' : undefined}
                   onClick={() => {
                     document.getElementById(`tech-panel-${index}`)?.scrollIntoView({
-                      behavior: 'smooth',
+                      behavior: getScrollBehavior(),
                       block: 'center',
                     })
                   }}
-                  className={`w-full rounded-xl px-5 py-4 text-left transition-all duration-300 ${
+                  className={`${FOCUS_RING} w-full rounded-xl px-5 py-4 text-left transition-all duration-300 ${
                     activeIndex === index
                       ? 'glass-panel border-teal-500/30 bg-teal-500/5'
                       : 'border border-transparent hover:bg-theme-hover'
@@ -66,7 +69,7 @@ const Technology = () => {
                   <p className="mt-1 font-display text-lg font-semibold text-theme">{item.title}</p>
                 </button>
               ))}
-            </div>
+            </nav>
           </div>
 
           <div className="space-y-8 lg:col-span-8">

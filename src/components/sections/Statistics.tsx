@@ -52,10 +52,16 @@ const Statistics = () => {
           {STATS.map((stat) => (
             <div
               key={stat.label}
+              role="group"
+              aria-label={stat.label}
               className="glass-panel group relative overflow-hidden rounded-2xl p-8 text-center transition-colors hover:border-teal-500/20"
             >
               <p className="font-mono text-4xl font-bold text-gradient sm:text-5xl">
-                <AnimatedCounter value={stat.value} suffix={stat.suffix} />
+                <AnimatedCounter
+                  value={stat.value}
+                  suffix={stat.suffix}
+                  label={stat.label}
+                />
               </p>
               <p className="mt-3 text-sm text-theme-muted">{stat.label}</p>
               <div className="absolute -bottom-4 left-1/2 h-16 w-16 -translate-x-1/2 rounded-full bg-teal-500/5 blur-xl transition-all group-hover:bg-teal-500/10" />

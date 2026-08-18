@@ -1,3 +1,5 @@
+import NavLink from '../ui/NavLink'
+
 const Footer = () => {
   return (
     <footer className="theme-transition border-t border-theme-subtle bg-theme py-12">
@@ -11,17 +13,25 @@ const Footer = () => {
         <p className="text-center text-sm text-theme-subtle">
           © {new Date().getFullYear()} HelixNova Biosciences. Advancing the future of medicine.
         </p>
-        <div className="flex gap-6 text-sm text-theme-subtle">
-          <a href="#about" className="transition-colors hover:text-teal-400">
-            About
-          </a>
-          <a href="#technology" className="transition-colors hover:text-teal-400">
-            Technology
-          </a>
-          <a href="#contact" className="transition-colors hover:text-teal-400">
-            Contact
-          </a>
-        </div>
+        <nav aria-label="Footer navigation">
+          <ul className="flex gap-6 text-sm text-theme-subtle">
+            <li>
+              <NavLink href="#about" className="transition-colors hover:text-teal-400">
+                About
+              </NavLink>
+            </li>
+            <li>
+              <NavLink href="#technology" className="transition-colors hover:text-teal-400">
+                Technology
+              </NavLink>
+            </li>
+            <li>
+              <NavLink href="#contact" className="transition-colors hover:text-teal-400">
+                Contact
+              </NavLink>
+            </li>
+          </ul>
+        </nav>
       </div>
     </footer>
   )

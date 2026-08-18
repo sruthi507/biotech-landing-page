@@ -6,6 +6,7 @@ type AnimatedCounterProps = {
   suffix?: string
   duration?: number
   className?: string
+  label: string
 }
 
 const AnimatedCounter = ({
@@ -13,9 +14,11 @@ const AnimatedCounter = ({
   suffix = '',
   duration = 2000,
   className = '',
+  label,
 }: AnimatedCounterProps) => {
   const [count, setCount] = useState(0)
   const [started, setStarted] = useState(false)
+  const [finished, setFinished] = useState(false)
   const ref = useRef<HTMLSpanElement>(null)
   const reducedMotion = useReducedMotion()
 
@@ -42,6 +45,7 @@ const AnimatedCounter = ({
 
     if (reducedMotion) {
       setCount(value)
+      setFinished(true)
       return
     }
 
@@ -56,6 +60,8 @@ const AnimatedCounter = ({
 
       if (progress < 1) {
         frameId = requestAnimationFrame(animate)
+      } else {
+        setFinished(true)
       }
     }
 
@@ -64,7 +70,12 @@ const AnimatedCounter = ({
   }, [started, value, duration, reducedMotion])
 
   return (
-    <span ref={ref} className={className}>
+    <span
+      ref={ref}
+      className={className}
+      aria-label={`${value}${suffix} ${label}`}
+      aria-busy={started && !finished}
+    >
       {count}
       {suffix}
     </span>

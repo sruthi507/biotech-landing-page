@@ -1,13 +1,15 @@
-import type { ReactNode } from 'react'
+import type { MouseEvent, ReactNode } from 'react'
 import { motion } from 'framer-motion'
+import { FOCUS_RING } from '../../constants/a11y'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
+import { scrollToSection } from '../../utils/scrollToSection'
 
 type ButtonProps = {
   children: ReactNode
   href?: string
   variant?: 'primary' | 'secondary' | 'ghost'
   className?: string
-  onClick?: () => void
+  onClick?: (event: MouseEvent<HTMLAnchorElement | HTMLButtonElement>) => void
 }
 
 const variants = {
@@ -18,6 +20,9 @@ const variants = {
   ghost: 'text-theme-soft hover:text-teal-400',
 }
 
+const base =
+  'inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm transition-all duration-300'
+
 const Button = ({
   children,
   href,
@@ -26,31 +31,39 @@ const Button = ({
   onClick,
 }: ButtonProps) => {
   const reducedMotion = useReducedMotion()
-  const base =
-    'inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-400'
+  const styles = `${base} ${FOCUS_RING} ${variants[variant]} ${className}`
 
-  const content = (
-    <motion.span
-      className={`${base} ${variants[variant]} ${className}`}
-      whileHover={reducedMotion ? undefined : { scale: 1.03 }}
-      whileTap={reducedMotion ? undefined : { scale: 0.98 }}
-    >
-      {children}
-    </motion.span>
-  )
+  const motionProps = {
+    className: styles,
+    whileHover: reducedMotion ? undefined : { scale: 1.03 },
+    whileTap: reducedMotion ? undefined : { scale: 0.98 },
+  }
+
+  const handleAnchorClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (!href?.startsWith('#')) return
+
+    event.preventDefault()
+
+    if (onClick) {
+      onClick(event)
+      return
+    }
+
+    scrollToSection(href)
+  }
 
   if (href) {
     return (
-      <a href={href} className="inline-block">
-        {content}
-      </a>
+      <motion.a href={href} onClick={handleAnchorClick} {...motionProps}>
+        {children}
+      </motion.a>
     )
   }
 
   return (
-    <button type="button" onClick={onClick} className="inline-block border-0 bg-transparent p-0">
-      {content}
-    </button>
+    <motion.button type="button" onClick={onClick} {...motionProps}>
+      {children}
+    </motion.button>
   )
 }
 
