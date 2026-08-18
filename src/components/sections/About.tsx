@@ -56,14 +56,14 @@ export function About() {
             transition={{ duration: 0.7 }}
             className="glass-panel rounded-2xl p-8"
           >
-            <p className="text-sm leading-relaxed text-slate-400">
+            <p className="text-sm leading-relaxed text-theme-muted">
               At HelixNova, we believe the next generation of medicine will be built on
               a foundation of molecular precision. Our interdisciplinary teams of
               computational biologists, structural chemists, and clinical researchers
               work in integrated cycles — shortening the path from hypothesis to
               therapeutic candidate.
             </p>
-            <p className="mt-4 text-sm leading-relaxed text-slate-400">
+            <p className="mt-4 text-sm leading-relaxed text-theme-muted">
               With proprietary datasets spanning 12 billion genomic data points and
               AI models trained on structural biology at scale, we identify targets
               others miss and engineer solutions with unprecedented specificity.
@@ -87,12 +87,12 @@ export function About() {
           {MILESTONES.map((item) => (
             <article
               key={item.year}
-              className="group relative overflow-hidden rounded-2xl border border-white/5 bg-nova-900/50 p-6 transition-colors hover:border-teal-500/20 hover:bg-nova-800/50"
+              className="group theme-transition relative overflow-hidden rounded-2xl border border-theme-subtle bg-theme-card p-6 transition-colors hover:border-teal-500/20 hover:bg-theme-hover"
             >
               <span className="font-mono text-3xl font-bold text-teal-500/30 transition-colors group-hover:text-teal-500/50">
                 {item.year}
               </span>
-              <p className="mt-3 text-sm leading-relaxed text-slate-400">{item.event}</p>
+              <p className="mt-3 text-sm leading-relaxed text-theme-muted">{item.event}</p>
               <div className="absolute -right-4 -top-4 h-16 w-16 rounded-full bg-teal-500/5 transition-transform group-hover:scale-150" />
             </article>
           ))}

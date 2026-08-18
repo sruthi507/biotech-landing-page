@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { NAV_LINKS } from '../../data/content'
 import { Button } from '../ui/Button'
+import { ThemeToggle } from '../ui/ThemeToggle'
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false)
@@ -22,8 +23,10 @@ export function Navbar() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
-        scrolled ? 'glass-panel border-b border-white/5 py-3 shadow-lg' : 'bg-transparent py-5'
+      className={`fixed inset-x-0 top-0 z-50 theme-transition ${
+        scrolled
+          ? 'glass-panel border-b border-theme-subtle py-3 shadow-[var(--theme-nav-shadow)]'
+          : 'bg-transparent py-5'
       }`}
     >
       <nav
@@ -41,7 +44,7 @@ export function Navbar() {
               />
             </svg>
           </span>
-          <span className="font-display text-lg font-bold tracking-tight text-white">
+          <span className="font-display text-lg font-bold tracking-tight text-theme">
             Helix<span className="text-teal-400">Nova</span>
           </span>
         </a>
@@ -51,7 +54,7 @@ export function Navbar() {
             <li key={link.href}>
               <a
                 href={link.href}
-                className="text-sm text-slate-400 transition-colors hover:text-teal-400"
+                className="text-sm text-theme-muted transition-colors hover:text-teal-400"
               >
                 {link.label}
               </a>
@@ -59,27 +62,31 @@ export function Navbar() {
           ))}
         </ul>
 
-        <div className="hidden md:block">
+        <div className="hidden items-center gap-3 md:flex">
+          <ThemeToggle />
           <Button href="#contact" variant="primary">
             Partner With Us
           </Button>
         </div>
 
-        <button
-          type="button"
-          className="flex h-10 w-10 items-center justify-center rounded-lg text-slate-300 md:hidden"
-          aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-          aria-expanded={mobileOpen}
-          onClick={() => setMobileOpen((open) => !open)}
-        >
-          <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2">
-            {mobileOpen ? (
-              <path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" />
-            ) : (
-              <path d="M4 7h16M4 12h16M4 17h16" strokeLinecap="round" />
-            )}
-          </svg>
-        </button>
+        <div className="flex items-center gap-2 md:hidden">
+          <ThemeToggle />
+          <button
+            type="button"
+            className="flex h-10 w-10 items-center justify-center rounded-lg text-theme-soft"
+            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={mobileOpen}
+            onClick={() => setMobileOpen((open) => !open)}
+          >
+            <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2">
+              {mobileOpen ? (
+                <path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" />
+              ) : (
+                <path d="M4 7h16M4 12h16M4 17h16" strokeLinecap="round" />
+              )}
+            </svg>
+          </button>
+        </div>
       </nav>
 
       <AnimatePresence>
@@ -88,14 +95,14 @@ export function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="overflow-hidden border-t border-white/5 md:hidden bg-transparent backdrop-blur-sm"
+            className="overflow-hidden border-t border-theme-subtle bg-theme-secondary/80 backdrop-blur-sm md:hidden"
           >
             <ul className="flex flex-col gap-1 px-6 py-4">
               {NAV_LINKS.map((link) => (
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className="block rounded-lg px-3 py-2.5 text-slate-300 hover:bg-white/5 hover:text-teal-400"
+                    className="block rounded-lg px-3 py-2.5 text-theme-soft hover:bg-theme-hover hover:text-teal-400"
                     onClick={() => setMobileOpen(false)}
                   >
                     {link.label}

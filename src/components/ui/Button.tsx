@@ -14,8 +14,8 @@ const variants = {
   primary:
     'bg-gradient-to-r from-teal-500 to-cyan-500 text-nova-950 font-semibold hover:shadow-[0_0_30px_rgba(45,212,191,0.4)]',
   secondary:
-    'glass-panel text-teal-400 hover:border-teal-500/40 hover:bg-white/5',
-  ghost: 'text-slate-300 hover:text-teal-400',
+    'glass-panel text-teal-500 hover:border-teal-500/40 hover:bg-theme-hover',
+  ghost: 'text-theme-soft hover:text-teal-400',
 }
 
 export function Button({

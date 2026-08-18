@@ -1,9 +1,11 @@
 import { useEffect, useRef } from 'react'
+import { useTheme } from '../../context/ThemeContext'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 
 export function ParticleField() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const reducedMotion = useReducedMotion()
+  const { theme } = useTheme()
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -24,6 +26,14 @@ export function ParticleField() {
       radius: number
       opacity: number
     }> = []
+
+    const getThemeColors = () => {
+      const styles = getComputedStyle(document.documentElement)
+      return {
+        particle: styles.getPropertyValue('--theme-particle').trim() || '45, 212, 191',
+        line: styles.getPropertyValue('--theme-particle-line').trim() || '34, 211, 238',
+      }
+    }
 
     const resize = () => {
       const parent = canvas.parentElement
@@ -50,6 +60,7 @@ export function ParticleField() {
     }
 
     const draw = () => {
+      const { particle, line } = getThemeColors()
       ctx.clearRect(0, 0, width, height)
 
       particles.forEach((p, i) => {
@@ -62,7 +73,7 @@ export function ParticleField() {
 
         ctx.beginPath()
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2)
-        ctx.fillStyle = `rgba(45, 212, 191, ${p.opacity})`
+        ctx.fillStyle = `rgba(${particle}, ${p.opacity})`
         ctx.fill()
 
         for (let j = i + 1; j < particles.length; j++) {
@@ -74,7 +85,7 @@ export function ParticleField() {
             ctx.beginPath()
             ctx.moveTo(p.x, p.y)
             ctx.lineTo(other.x, other.y)
-            ctx.strokeStyle = `rgba(34, 211, 238, ${0.1 * (1 - dist / 200)})`
+            ctx.strokeStyle = `rgba(${line}, ${0.1 * (1 - dist / 200)})`
             ctx.lineWidth = 1.2
             ctx.stroke()
           }
@@ -88,16 +99,18 @@ export function ParticleField() {
     initParticles()
     draw()
 
-    window.addEventListener('resize', () => {
+    const handleResize = () => {
       resize()
       initParticles()
-    })
+    }
+
+    window.addEventListener('resize', handleResize)
 
     return () => {
       cancelAnimationFrame(animationId)
-      window.removeEventListener('resize', resize)
+      window.removeEventListener('resize', handleResize)
     }
-  }, [reducedMotion])
+  }, [reducedMotion, theme])
 
   return (
     <canvas

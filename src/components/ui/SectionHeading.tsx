@@ -6,7 +6,7 @@ type SectionHeadingProps = {
   title: string
   description?: string
   align?: 'left' | 'center'
-  light?: boolean
+  inverted?: boolean
 }
 
 export function SectionHeading({
@@ -14,7 +14,7 @@ export function SectionHeading({
   title,
   description,
   align = 'left',
-  light = false,
+  inverted = false,
 }: SectionHeadingProps) {
   const reducedMotion = useReducedMotion()
   const alignClass = align === 'center' ? 'text-center mx-auto' : 'text-left'
@@ -36,7 +36,7 @@ export function SectionHeading({
         viewport={{ once: true, margin: '-80px' }}
         transition={{ duration: 0.6, delay: 0.1 }}
         className={`font-display text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl ${
-          light ? 'text-white' : 'text-slate-100'
+          inverted ? 'text-white' : 'text-theme'
         }`}
       >
         {title}
@@ -48,7 +48,7 @@ export function SectionHeading({
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.6, delay: 0.2 }}
           className={`mt-4 text-base leading-relaxed sm:text-lg ${
-            light ? 'text-slate-300' : 'text-slate-400'
+            inverted ? 'text-slate-200' : 'text-theme-muted'
           }`}
         >
           {description}

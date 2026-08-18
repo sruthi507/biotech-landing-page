@@ -68,12 +68,12 @@ export function Hero() {
             </span>
           </motion.div>
 
-          <h1 className="font-erica text-4xl font-normal leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
+          <h1 className="font-erica text-4xl font-normal leading-[1.08] tracking-tight text-theme sm:text-5xl lg:text-6xl">
             Engineering life at the{' '}
             <span className="text-gradient">molecular level</span>
           </h1>
 
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-slate-400 sm:text-lg">
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-theme-muted sm:text-lg">
             HelixNova Biosciences develops precision therapeutics through AI-driven
             discovery and advanced genomic engineering — transforming how we treat
             genetic disease.
@@ -95,20 +95,20 @@ export function Hero() {
             </Button>
           </div>
 
-          <div className="mt-14 flex items-center gap-8 border-t border-white/5 pt-8">
+          <div className="mt-14 flex items-center gap-8 border-t border-theme-subtle pt-8">
             <div>
-              <p className="font-mono text-2xl font-bold text-white">47</p>
-              <p className="text-xs text-slate-500">Programs in pipeline</p>
+              <p className="font-mono text-2xl font-bold text-theme">47</p>
+              <p className="text-xs text-theme-subtle">Programs in pipeline</p>
             </div>
-            <div className="h-8 w-px bg-white/10" />
+            <div className="h-8 w-px bg-theme-divider" />
             <div>
-              <p className="font-mono text-2xl font-bold text-white">$380M</p>
-              <p className="text-xs text-slate-500">Total funding raised</p>
+              <p className="font-mono text-2xl font-bold text-theme">$380M</p>
+              <p className="text-xs text-theme-subtle">Total funding raised</p>
             </div>
-            <div className="hidden h-8 w-px bg-white/10 sm:block" />
+            <div className="hidden h-8 w-px bg-theme-divider sm:block" />
             <div className="hidden sm:block">
-              <p className="font-mono text-2xl font-bold text-white">3</p>
-              <p className="text-xs text-slate-500">FDA breakthrough designations</p>
+              <p className="font-mono text-2xl font-bold text-theme">3</p>
+              <p className="text-xs text-theme-subtle">FDA breakthrough designations</p>
             </div>
           </div>
         </div>
@@ -121,9 +121,9 @@ export function Hero() {
         >
           <div className="glass-panel glow-teal relative rounded-3xl p-8 lg:p-12">
             <DnaHelix />
-            <div className="absolute bottom-6 left-6 right-6 flex items-center justify-between rounded-xl bg-nova-900/80 px-4 py-3 backdrop-blur-sm">
+            <div className="absolute bottom-6 left-6 right-6 flex items-center justify-between rounded-xl bg-theme-overlay px-4 py-3 backdrop-blur-sm theme-transition">
               <div>
-                <p className="text-xs text-slate-500">Live sequence analysis</p>
+                <p className="text-xs text-theme-subtle">Live sequence analysis</p>
                 <p className="font-mono text-sm text-teal-400">ATCG-2847 · 99.7% match</p>
               </div>
               <span className="flex h-2 w-2 rounded-full bg-emerald-400">

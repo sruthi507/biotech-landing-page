@@ -59,11 +59,11 @@ export function Technology() {
                   className={`w-full rounded-xl px-5 py-4 text-left transition-all duration-300 ${
                     activeIndex === index
                       ? 'glass-panel border-teal-500/30 bg-teal-500/5'
-                      : 'border border-transparent hover:bg-white/[0.02]'
+                      : 'border border-transparent hover:bg-theme-hover'
                   }`}
                 >
                   <p className="text-xs uppercase tracking-wider text-teal-400">{item.subtitle}</p>
-                  <p className="mt-1 font-display text-lg font-semibold text-white">{item.title}</p>
+                  <p className="mt-1 font-display text-lg font-semibold text-theme">{item.title}</p>
                 </button>
               ))}
             </div>
@@ -87,18 +87,18 @@ export function Technology() {
                     <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-teal-500/10 font-mono text-sm font-bold text-teal-400">
                       0{index + 1}
                     </span>
-                    <span className="text-xs uppercase tracking-wider text-slate-500">
+                    <span className="text-xs uppercase tracking-wider text-theme-subtle">
                       {item.subtitle}
                     </span>
                   </div>
-                  <h3 className="font-display text-2xl font-bold text-white sm:text-3xl">
+                  <h3 className="font-display text-2xl font-bold text-theme sm:text-3xl">
                     {item.title}
                   </h3>
-                  <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-400">
+                  <p className="mt-4 max-w-2xl text-base leading-relaxed text-theme-muted">
                     {item.description}
                   </p>
 
-                  <div className="mt-6 h-1.5 overflow-hidden rounded-full bg-nova-800">
+                  <div className="mt-6 h-1.5 overflow-hidden rounded-full bg-theme-surface">
                     <motion.div
                       className="h-full rounded-full bg-gradient-to-r from-teal-500 to-cyan-400"
                       initial={{ width: '0%' }}

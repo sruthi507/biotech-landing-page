@@ -57,7 +57,7 @@ export function Statistics() {
               <p className="font-mono text-4xl font-bold text-gradient sm:text-5xl">
                 <AnimatedCounter value={stat.value} suffix={stat.suffix} />
               </p>
-              <p className="mt-3 text-sm text-slate-400">{stat.label}</p>
+              <p className="mt-3 text-sm text-theme-muted">{stat.label}</p>
               <div className="absolute -bottom-4 left-1/2 h-16 w-16 -translate-x-1/2 rounded-full bg-teal-500/5 blur-xl transition-all group-hover:bg-teal-500/10" />
             </div>
           ))}
@@ -88,12 +88,12 @@ export function Statistics() {
               key={testimonial.author}
               className="glass-panel rounded-2xl p-6"
             >
-              <p className="text-sm italic leading-relaxed text-slate-300">
+              <p className="text-sm italic leading-relaxed text-theme-soft">
                 &ldquo;{testimonial.quote}&rdquo;
               </p>
-              <footer className="mt-4 border-t border-white/5 pt-4">
-                <p className="text-sm font-medium text-white">{testimonial.author}</p>
-                <p className="text-xs text-slate-500">{testimonial.role}</p>
+              <footer className="mt-4 border-t border-theme-subtle pt-4">
+                <p className="text-sm font-medium text-theme">{testimonial.author}</p>
+                <p className="text-xs text-theme-subtle">{testimonial.role}</p>
               </footer>
             </blockquote>
           ))}

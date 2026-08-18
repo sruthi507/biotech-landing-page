@@ -16,8 +16,8 @@ function CapabilityCard({ capability }: { capability: Capability }) {
       <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-teal-500/15 to-cyan-500/15 text-teal-400 transition-transform duration-300 group-hover:scale-110">
         <CapabilityIcon type={capability.icon} />
       </div>
-      <h3 className="font-display text-lg font-semibold text-white">{capability.title}</h3>
-      <p className="mt-2 text-sm leading-relaxed text-slate-400">{capability.description}</p>
+      <h3 className="font-display text-lg font-semibold text-theme">{capability.title}</h3>
+      <p className="mt-2 text-sm leading-relaxed text-theme-muted">{capability.description}</p>
       <div className="mt-5 flex items-center gap-1 text-xs font-medium text-teal-400 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
         Learn more
         <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="currentColor" aria-hidden="true">
@@ -166,7 +166,7 @@ export function Capabilities() {
                 type="button"
                 onClick={prev}
                 aria-label="Previous capability"
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-300 transition-colors hover:border-teal-500/30 hover:bg-teal-500/10 hover:text-teal-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-400"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-theme bg-theme-hover text-theme-soft transition-colors hover:border-teal-500/30 hover:bg-teal-500/10 hover:text-teal-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-400"
               >
                 <svg viewBox="0 0 20 20" className="h-5 w-5" fill="currentColor" aria-hidden="true">
                   <path
@@ -192,7 +192,7 @@ export function Capabilities() {
                   className={`h-2 rounded-full transition-all duration-300 ${
                     dotIndex === index
                       ? 'w-8 bg-teal-400'
-                      : 'w-2 bg-white/20 hover:bg-white/40'
+                      : 'w-2 bg-[var(--theme-dot)] hover:bg-[var(--theme-dot-hover)]'
                   }`}
                 />
               ))}
@@ -203,7 +203,7 @@ export function Capabilities() {
                 type="button"
                 onClick={next}
                 aria-label="Next capability"
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-300 transition-colors hover:border-teal-500/30 hover:bg-teal-500/10 hover:text-teal-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-400"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-theme bg-theme-hover text-theme-soft transition-colors hover:border-teal-500/30 hover:bg-teal-500/10 hover:text-teal-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-400"
               >
                 <svg viewBox="0 0 20 20" className="h-5 w-5" fill="currentColor" aria-hidden="true">
                   <path
