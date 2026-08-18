@@ -10,14 +10,14 @@ type ThemeContextValue = {
 
 const ThemeContext = createContext<ThemeContextValue | null>(null)
 
-function applyTheme(theme: Theme) {
+const applyTheme = (theme: Theme) => {
   document.documentElement.classList.remove('light', 'dark')
   document.documentElement.classList.add(theme)
   document.documentElement.style.colorScheme = theme
   localStorage.setItem('theme', theme)
 }
 
-export function ThemeProvider({ children }: { children: ReactNode }) {
+const ThemeProvider = ({ children }: { children: ReactNode }) => {
   const [theme, setThemeState] = useState<Theme>(() => {
     if (typeof document === 'undefined') return 'dark'
     return document.documentElement.classList.contains('light') ? 'light' : 'dark'
@@ -51,10 +51,12 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   )
 }
 
-export function useTheme() {
+export const useTheme = () => {
   const context = useContext(ThemeContext)
   if (!context) {
     throw new Error('useTheme must be used within ThemeProvider')
   }
   return context
 }
+
+export default ThemeProvider

@@ -2,13 +2,13 @@ import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { STATS } from '../../data/content'
-import { AnimatedCounter } from '../ui/AnimatedCounter'
-import { SectionHeading } from '../ui/SectionHeading'
+import AnimatedCounter from '../ui/AnimatedCounter'
+import SectionHeading from '../ui/SectionHeading'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 
 gsap.registerPlugin(ScrollTrigger)
 
-export function Statistics() {
+const Statistics = () => {
   const sectionRef = useRef<HTMLElement>(null)
   const gridRef = useRef<HTMLDivElement>(null)
   const reducedMotion = useReducedMotion()
@@ -102,3 +102,5 @@ export function Statistics() {
     </section>
   )
 }
+
+export default Statistics

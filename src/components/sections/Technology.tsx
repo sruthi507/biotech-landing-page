@@ -3,12 +3,12 @@ import { motion } from 'framer-motion'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { TECHNOLOGY_ITEMS } from '../../data/content'
-import { SectionHeading } from '../ui/SectionHeading'
+import SectionHeading from '../ui/SectionHeading'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 
 gsap.registerPlugin(ScrollTrigger)
 
-export function Technology() {
+const Technology = () => {
   const sectionRef = useRef<HTMLElement>(null)
   const [activeIndex, setActiveIndex] = useState(0)
   const reducedMotion = useReducedMotion()
@@ -116,3 +116,5 @@ export function Technology() {
     </section>
   )
 }
+
+export default Technology

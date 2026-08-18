@@ -15,7 +15,7 @@ function generateHelixPoints(offset: number) {
   })
 }
 
-export function DnaHelix() {
+const DnaHelix = () => {
   const reducedMotion = useReducedMotion()
   const strandA = generateHelixPoints(0)
   const strandB = generateHelixPoints(Math.PI)
@@ -105,3 +105,5 @@ export function DnaHelix() {
     </div>
   )
 }
+
+export default DnaHelix

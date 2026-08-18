@@ -9,13 +9,13 @@ type SectionHeadingProps = {
   inverted?: boolean
 }
 
-export function SectionHeading({
+const SectionHeading = ({
   eyebrow,
   title,
   description,
   align = 'left',
   inverted = false,
-}: SectionHeadingProps) {
+}: SectionHeadingProps) => {
   const reducedMotion = useReducedMotion()
   const alignClass = align === 'center' ? 'text-center mx-auto' : 'text-left'
 
@@ -57,3 +57,5 @@ export function SectionHeading({
     </div>
   )
 }
+
+export default SectionHeading

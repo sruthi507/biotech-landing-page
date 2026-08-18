@@ -5,7 +5,7 @@ type CapabilityIconProps = {
   className?: string
 }
 
-export function CapabilityIcon({ type, className = 'h-6 w-6' }: CapabilityIconProps) {
+const CapabilityIcon = ({ type, className = 'h-6 w-6' }: CapabilityIconProps) => {
   const icons: Record<string, ReactElement> = {
     dna: (
       <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
@@ -73,3 +73,5 @@ export function CapabilityIcon({ type, className = 'h-6 w-6' }: CapabilityIconPr
 
   return icons[type] ?? icons.dna
 }
+
+export default CapabilityIcon

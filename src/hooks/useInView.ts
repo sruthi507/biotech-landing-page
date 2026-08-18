@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 
-export function useInView(threshold = 0.2) {
+export const useInView = (threshold = 0.2) => {
   const ref = useRef<HTMLElement>(null)
   const [inView, setInView] = useState(false)
 

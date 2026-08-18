@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { SectionHeading } from '../ui/SectionHeading'
+import SectionHeading from '../ui/SectionHeading'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -14,7 +14,7 @@ const MILESTONES = [
   { year: '2024', event: 'Expanded to 340 researchers across 3 global labs' },
 ] as const
 
-export function About() {
+const About = () => {
   const sectionRef = useRef<HTMLElement>(null)
   const cardsRef = useRef<HTMLDivElement>(null)
   const reducedMotion = useReducedMotion()
@@ -101,3 +101,5 @@ export function About() {
     </section>
   )
 }
+
+export default About

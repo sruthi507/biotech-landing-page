@@ -8,12 +8,12 @@ type AnimatedCounterProps = {
   className?: string
 }
 
-export function AnimatedCounter({
+const AnimatedCounter = ({
   value,
   suffix = '',
   duration = 2000,
   className = '',
-}: AnimatedCounterProps) {
+}: AnimatedCounterProps) => {
   const [count, setCount] = useState(0)
   const [started, setStarted] = useState(false)
   const ref = useRef<HTMLSpanElement>(null)
@@ -70,3 +70,5 @@ export function AnimatedCounter({
     </span>
   )
 }
+
+export default AnimatedCounter

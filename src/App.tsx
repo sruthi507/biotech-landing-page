@@ -1,13 +1,13 @@
-import { Navbar } from './components/layout/Navbar'
-import { Footer } from './components/layout/Footer'
-import { Hero } from './components/sections/Hero'
-import { About } from './components/sections/About'
-import { Technology } from './components/sections/Technology'
-import { Capabilities } from './components/sections/Capabilities'
-import { Statistics } from './components/sections/Statistics'
-import { FinalCTA } from './components/sections/FinalCTA'
+import Navbar from './components/layout/Navbar'
+import Footer from './components/layout/Footer'
+import Hero from './components/sections/Hero'
+import About from './components/sections/About'
+import Technology from './components/sections/Technology'
+import Capabilities from './components/sections/Capabilities'
+import Statistics from './components/sections/Statistics'
+import FinalCTA from './components/sections/FinalCTA'
 
-function App() {
+const App = () => {
   return (
     <>
       <a

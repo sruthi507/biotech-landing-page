@@ -2,14 +2,14 @@ import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { Button } from '../ui/Button'
-import { DnaHelix } from '../visuals/DnaHelix'
-import { ParticleField } from '../visuals/ParticleField'
+import Button from '../ui/Button'
+import DnaHelix from '../visuals/DnaHelix'
+import ParticleField from '../visuals/ParticleField'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 
 gsap.registerPlugin(ScrollTrigger)
 
-export function Hero() {
+const Hero = () => {
   const sectionRef = useRef<HTMLElement>(null)
   const contentRef = useRef<HTMLDivElement>(null)
   const reducedMotion = useReducedMotion()
@@ -136,3 +136,5 @@ export function Hero() {
     </section>
   )
 }
+
+export default Hero

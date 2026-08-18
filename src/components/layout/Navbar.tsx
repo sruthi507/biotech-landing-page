@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { NAV_LINKS } from '../../data/content'
-import { Button } from '../ui/Button'
-import { ThemeToggle } from '../ui/ThemeToggle'
+import Button from '../ui/Button'
+import ThemeToggle from '../ui/ThemeToggle'
 
-export function Navbar() {
+const Navbar = () => {
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
 
@@ -121,3 +121,4 @@ export function Navbar() {
     </header>
   )
 }
+export default Navbar

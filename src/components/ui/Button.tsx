@@ -18,13 +18,13 @@ const variants = {
   ghost: 'text-theme-soft hover:text-teal-400',
 }
 
-export function Button({
+const Button = ({
   children,
   href,
   variant = 'primary',
   className = '',
   onClick,
-}: ButtonProps) {
+}: ButtonProps) => {
   const reducedMotion = useReducedMotion()
   const base =
     'inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-400'
@@ -53,3 +53,5 @@ export function Button({
     </button>
   )
 }
+
+export default Button

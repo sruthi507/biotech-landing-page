@@ -1,4 +1,4 @@
-export function Footer() {
+const Footer = () => {
   return (
     <footer className="theme-transition border-t border-theme-subtle bg-theme py-12">
       <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-6 sm:flex-row lg:px-8">
@@ -26,3 +26,5 @@ export function Footer() {
     </footer>
   )
 }
+
+export default Footer

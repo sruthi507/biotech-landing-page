@@ -1,6 +1,6 @@
 import { useTheme } from '../../context/ThemeContext'
 
-export function ThemeToggle() {
+const ThemeToggle = () => {
   const { theme, toggleTheme } = useTheme()
 
   return (
@@ -23,3 +23,5 @@ export function ThemeToggle() {
     </button>
   )
 }
+
+export default ThemeToggle

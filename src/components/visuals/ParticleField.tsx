@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import { useTheme } from '../../context/ThemeContext'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 
-export function ParticleField() {
+const ParticleField = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const reducedMotion = useReducedMotion()
   const { theme } = useTheme()
@@ -120,3 +120,5 @@ export function ParticleField() {
     />
   )
 }
+
+export default ParticleField

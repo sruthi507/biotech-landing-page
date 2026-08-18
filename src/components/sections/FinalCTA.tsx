@@ -1,10 +1,10 @@
 import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import gsap from 'gsap'
-import { Button } from '../ui/Button'
+import Button from '../ui/Button'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 
-export function FinalCTA() {
+const FinalCTA = () => {
   const sectionRef = useRef<HTMLElement>(null)
   const glowRef = useRef<HTMLDivElement>(null)
   const reducedMotion = useReducedMotion()
@@ -79,3 +79,5 @@ export function FinalCTA() {
     </section>
   )
 }
+
+export default FinalCTA
